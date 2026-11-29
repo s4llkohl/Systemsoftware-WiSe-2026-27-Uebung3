@@ -1,0 +1,10 @@
+Aufgabe 1
+
+a)
+
+Eine Pipe ist ein vom Betriebssystem bereitgestellter Kommunikationskanal mit einem zwischengeschalteten Puffer. Der sendende Prozess schreibt Daten in die Pipe. Das Betriebssystem speichert diese im Puffer zwischen.
+Der empfangende Prozess liest anschließend die Daten aus diesem Puffer. Die Daten werden nach dem FIFO-Prinzip übertragen. Eine Pipe ist dabei ein Bytestrom und besitzt keine eigenen Nachrichtengrenzen.
+Falls mehrere Nachrichten übertragen werden, müssen die Prozesse selbst festlegen, wie diese voneinander abgegrenzt werden.
+
+Damit zwei Prozesse über eine gewöhnliche Pipe kommunizieren können, müssen sie auf demselben Rechner laufen und Zugriff auf dieselbe Pipe besitzen.
+Gewöhnliche Unix-Pipes sind unidirektional. Sollen beide Prozesse sowohl senden als auch empfangen können, können zwei Pipes verwendet werden.
