@@ -1,0 +1,13 @@
+Aufgabe 2
+
+c)
+Reguläre Betriebssystem-Pipes verbinden zwei Prozesse unidirektional als Byte- oder Zeilenstrom,
+während PUSH/PULL und PUB/SUB nachrichtenbasierte Socket-Muster sind, die den Datenfluss entkoppeln und flexiblere Topologien ermöglichen.
+PUSH/PULL erlaubt mehrere Produzenten und Konsumenten mit Round-Robin-Verteilung, echte Nachrichten statt bloßer ByteStröme,
+Netzwerktransparenz sowie asynchrones Puffern und automatisches Reconnect. 
+PUB/SUB ermöglicht Broadcast/Multicast an viele Abonnenten, themenbasierte Filterung und dynamische Kopplung ohne feste Prozessketten.
+Reguläre Pipes sind einfach und lokal, bieten aber kein Topic-Routing oder Fan-out.
+PUSH/PULL glänzt durch Lastverteilung, hat aber keine eingebauten Acknowledgements und kann bei fehlender Backpressure Speicherprobleme verursachen.
+PUB/SUB entkoppelt Sender und Empfänger gut, leidet jedoch unter dem Slow-Joiner-Problem,
+fehlender Empfangsgarantie und erhöhtem Synchronisationsaufwand.
+
