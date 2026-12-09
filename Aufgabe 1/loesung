@@ -1,0 +1,10 @@
+Aufgabe 1a)
+
+Eine Pipe ist ein unidirektionaler Bytestrom im Betriebssystemkern.
+Ein Prozess schreibt an dem einen Ende, ein anderer liest am anderen Ende.
+Die Nachrichten sind Bytes, die der Sender schreibt und der Empfänger
+in derselben Reihenfolge liest.
+Die Pipe muss existieren, bevor beide Prozesse starten.
+Beide Prozesse müssen auf demselben Rechner laufen.
+Sender und Empfänger müssen sich auf ein Format einigen.
+Für bidirektionale Kommunikation braucht man zwei Pipes.

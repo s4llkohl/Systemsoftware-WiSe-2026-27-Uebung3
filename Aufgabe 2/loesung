@@ -1,0 +1,25 @@
+Aufgabe 2c)
+
+PUSH/PULL:
+Es ist nachrichtenbasiert, und die Nachrichten sind abgegrenzt.
+Es läuft über tcp, ipc oder inproc, also auch zwischen unabhängigen Prozessen und Rechnern.
+Die Start-Reihenfolge ist egal, weil connect vor bind möglich ist
+und Nachrichten zwischengespeichert werden.
+Mehrere PULL-Empfänger bekommen die Nachrichten reihum,
+und mehrere PUSH-Sender werden fair eingesammelt.
+Jede Nachricht geht an genau einen Empfänger.
+Nachteile:
+Es braucht eine Bibliothek und Ports/Adressen.
+Es ist nur unidirektional. Gepufferte Nachrichten gehen bei einem Absturz verloren.
+Ohne Gegenstelle blockiert send irgendwann.
+
+PUB/SUB:
+Es ist ein One-to-Many-Broadcast: Ein Publisher erreicht beliebig viele Subscriber.
+Subscriber filtern per Topic, und Publisher und Subscriber
+kennen sich nicht. Subscriber können jederzeit kommen und gehen.
+Nachteile:
+Es gibt keine Zustellgarantie. Nachrichten gehen verloren,
+wenn noch kein Subscriber verbunden ist oder wenn ein Subscriber zu langsam ist.
+Es gibt keine Rückmeldung an den Sender, und der Publisher blockiert nie.
+Man braucht oft Wartezeiten zur Synchronisation.
+Für einen Ring mit genau einem Empfänger pro Nachricht ist es unnötig aufwendig.
