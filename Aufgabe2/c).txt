@@ -1,0 +1,10 @@
+Pipes: Pipes ermöglichen eine einfache, direkte Kommunikation zwischen lokalen Prozessen. Sie sind effizient, benötigen keine zusätzliche Bibliothek und eignen sich besonders für einfache Anwendungen. 
+Allerdings sind anonyme Pipes nur eingeschränkt für mehrere Empfänger und Netzwerkkommunikation geeignet.
+
+PUSH/PULL: Das ZeroMQ-Muster ermöglicht eine asynchrone Kommunikation, bei der ein Sender Nachrichten an einen oder mehrere Empfänger verteilt. 
+Bei mehreren Empfängern werden die Nachrichten zur Lastverteilung aufgeteilt. Es eignet sich besonders für die Verteilung von Aufgaben, bietet aber keine gezielte Nachrichtenfilterung.
+
+PUB/SUB: Bei diesem Muster veröffentlicht ein Sender Nachrichten unter bestimmten Topics. Alle Subscriber, die das entsprechende Topic abonniert haben, können diese Nachrichten empfangen. 
+Das ermöglicht eine flexible Kommunikation mit mehreren Empfängern, allerdings können Nachrichten beispielsweise verloren gehen, wenn ein Subscriber noch nicht verbunden ist.
+
+Pipes eignen sich für einfache lokale Kommunikation, PUSH/PULL für die Verteilung von Aufgaben und PUB/SUB für die Verteilung von Nachrichten an mehrere interessierte Empfänger.

@@ -1,0 +1,3 @@
+Pipes ermöglichen die Kommunikation zwischen zwei Betriebssystemprozessen, indem ein Prozess Daten in eine Pipe schreibt und ein anderer diese wieder ausliest. 
+Die Daten werden nach dem "First In First Out"-Prinzip übertragen. Dafür benötigt der sendende Prozess Zugriff auf das Schreibende und der empfangende Prozess Zugriff auf das Leseende der Pipe. 
+Bei anonymen Pipes müssen die Prozesse außerdem entsprechend miteinander verbunden sein, beispielsweise durch eine gemeinsame Prozessabstammung oder die Weitergabe der Pipe-Enden.
