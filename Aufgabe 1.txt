@@ -1,0 +1,9 @@
+Aufgabe 1
+
+a) Pipes ermöglichen die nachrichtenbasierte Interprozesskommunikation, indem sie einen Datenstrom zwischen zwei Prozessen mit einem Puffer nach dem FIFO-Prinzip (First In, First Out) bereitstellen. Die gesendeten Daten werden zwischengespeichert und in der Reihenfolge ihres Eingangs wieder ausgelesen. Dadurch können Prozesse Daten austauschen und beispielsweise mehrere Befehle aneinanderreihen, indem Ausgabeergebnisse weitergegeben werden.
+
+Dabei gelten folgende Voraussetzungen:
+- Kommunikationsrichtung: Eine Pipe funktioniert grundsätzlich nur in eine Richtung. Ein Prozess schreibt in die Pipe, der andere liest daraus. Für eine Kommunikation in beide Richtungen werden zwei Pipes benötigt.
+- Synchronisation: Sind keine Daten vorhanden, wartet der lesende Prozess normalerweise, bis Daten verfügbar sind. Ist der Puffer voll, muss der schreibende Prozess warten, bis wieder Platz vorhanden ist.
+- Namenlose Pipes: Sie können nur von Prozessen eingerichtet werden, die gemeinsame Vorfahren besitzen. Üblicherweise erstellt ein Elternprozess eine Pipe und erzeugt anschließend durch fork() einen Kindprozess, der die Pipe erbt. Namenlose Pipes sind lokal und können nicht zur Netzwerkkommunikation verwendet werden.
+- Benannte Pipes: Auch Prozesse ohne gemeinsamen Ursprung können miteinander kommunizieren. Dafür müssen sie den Namen der Pipe kennen und zum Zugriff darauf autorisiert sein.
